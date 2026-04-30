@@ -1,4 +1,7 @@
 from backend.app.main import app
 
-# Vercel ke liye handler
+# Vercel requires a named export 'app'
+app = app
+
+# For compatibility
 handler = app
