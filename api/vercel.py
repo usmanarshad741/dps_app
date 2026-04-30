@@ -1,7 +1,7 @@
 from backend.app.main import app
 
-# Vercel requires a named export 'app'
+# Vercel required export - MUST be named 'app'
 app = app
 
-# For compatibility
+# This is for Vercel serverless functions
 handler = app
