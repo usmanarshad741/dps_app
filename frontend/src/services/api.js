@@ -1,25 +1,25 @@
-// frontend/src/services/api.js
 import axios from "axios";
 
-const API = "http://127.0.0.1:8000";
-
-// Axios instance create karo (better practice)
+// ✅ Vercel ke liye relative path use karo
 const api = axios.create({
-    baseURL: API,
+    baseURL: "/api",
     headers: {
         "Content-Type": "application/json",
     },
 });
 
-// API functions
+// ✅ Token automatically attach hoga har request me
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
+
+// ✅ API functions
 export const signup = (data) => api.post("/signup", data);
 export const login = (data) => api.post("/login", data);
 export const getProducts = () => api.get("/products");
 
 export default api;
-
-axios.get("/products", {
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`
-  }
-});
